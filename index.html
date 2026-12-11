@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tug'ilgan kuning bilan, Muhammadaziz!</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;overflow-x:hidden;color:#fff;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;text-align:center;
+  background:radial-gradient(circle at 50% 0%,#3b1d6e 0%,#170b3b 45%,#070316 100%) fixed #070316}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+
+#intro{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:24px;
+  background:radial-gradient(circle,#2a1460,#070316 75%);transition:opacity .7s,visibility .7s}
+#intro.hide{opacity:0;visibility:hidden}
+#intro p{font-size:clamp(18px,5vw,24px);letter-spacing:1px}
+.gift{position:relative;width:170px;height:170px;animation:shake 1.6s infinite;filter:drop-shadow(0 0 35px #ff4fa3aa)}
+.box{position:absolute;bottom:0;left:10px;width:150px;height:115px;border-radius:8px;background:linear-gradient(135deg,#ff4fa3,#b5179e)}
+.lid{position:absolute;top:30px;left:0;width:170px;height:36px;border-radius:8px;background:linear-gradient(135deg,#ff77bb,#d6249f)}
+.rib{position:absolute;left:72px;top:30px;width:26px;height:140px;background:linear-gradient(#ffe27a,#ffb703)}
+.bow{position:absolute;top:2px;width:42px;height:30px;border:9px solid #ffd23f;border-radius:50% 50% 12% 50%}
+.bow.l{left:43px;transform:rotate(18deg)}
+.bow.r{left:85px;transform:scaleX(-1) rotate(18deg)}
+@keyframes shake{0%,55%,100%{transform:rotate(0) scale(1)}62%{transform:rotate(-7deg) scale(1.06)}70%{transform:rotate(7deg) scale(1.06)}78%{transform:rotate(-4deg)}86%{transform:rotate(3deg)}}
+
+main{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:48px 16px 70px;opacity:0;transform:translateY(30px);transition:1s .3s}
+main.show{opacity:1;transform:none}
+.top{font-size:clamp(17px,5vw,28px);letter-spacing:3px;text-transform:uppercase;color:#ffd6ec}
+h1{font-size:clamp(34px,10.5vw,92px);line-height:1.15;margin:10px 0 6px;font-weight:900;
+  background:linear-gradient(90deg,#ffd23f,#ff4fa3,#8f7bff,#3ee6ff,#ffd23f);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:flow 6s linear infinite,pop 2.4s ease-in-out infinite;filter:drop-shadow(0 0 18px #ff4fa388)}
+@keyframes flow{to{background-position:300% 0}}
+@keyframes pop{50%{transform:scale(1.04)}}
+
+.cake{position:relative;display:block;width:240px;height:210px;margin:26px auto 8px}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px 14px 8px 8px}
+.t1{bottom:12px;width:220px;height:70px;background:linear-gradient(#fff 0 14px,#ff7ab8 14px,#c9338a)}
+.t2{bottom:82px;width:160px;height:58px;background:linear-gradient(#fff 0 13px,#9d8bff 13px,#6247d6)}
+.plate{position:absolute;bottom:0;left:0;width:240px;height:13px;border-radius:50%;background:#e8e4ff}
+.candle{position:absolute;bottom:140px;width:10px;height:38px;border-radius:3px;background:repeating-linear-gradient(45deg,#ffd23f 0 6px,#fff 6px 12px)}
+.flame{position:absolute;left:-3px;top:-24px;width:16px;height:24px;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;
+  background:radial-gradient(circle at 50% 70%,#fff,#ffd23f 40%,#ff6a00);box-shadow:0 0 20px 7px #ffae0077;animation:fl .22s infinite alternate;transition:opacity .3s}
+@keyframes fl{to{transform:scale(1.12,.9) rotate(4deg)}}
+.out .flame{opacity:0}
+.hint{color:#ffd23f;font-size:17px;min-height:26px}
+
+.card{margin:30px auto 0;max-width:580px;padding:28px 22px;border-radius:24px;background:#ffffff12;border:1px solid #ffffff30;
+  backdrop-filter:blur(8px);box-shadow:0 20px 60px #0007;font-size:clamp(17px,4.5vw,20px);line-height:1.7}
+.wishes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.wishes span{padding:8px 16px;border-radius:99px;background:linear-gradient(135deg,#ff4fa355,#6247d688);border:1px solid #ffffff40;font-size:16px}
+.again{margin-top:32px;padding:15px 34px;border-radius:99px;font-size:19px;font-weight:700;
+  background:linear-gradient(90deg,#ff4fa3,#8f7bff);box-shadow:0 0 30px #ff4fa399}
+.again:active{transform:scale(.95)}
+
+.balloon{position:fixed;bottom:-140px;z-index:1;width:52px;height:66px;border-radius:50%;opacity:.8;animation:up linear infinite}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:60px;background:#fff6}
+@keyframes up{to{transform:translate(30px,-130vh) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){h1,.gift{animation:none}.balloon{display:none}}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <p>Muhammadaziz, sizga sovg'a bor! 🎁</p>
+  <button id="open" aria-label="Sovg'ani ochish">
+    <div class="gift">
+      <div class="box"></div><div class="lid"></div><div class="rib"></div>
+      <div class="bow l"></div><div class="bow r"></div>
+    </div>
+  </button>
+  <p style="opacity:.75">Ochish uchun qutini bosing 👆</p>
+</div>
+
+<canvas id="fx"></canvas>
+
+<main id="main">
+  <div class="top">🎉 Tug'ilgan kuningiz bilan 🎉</div>
+  <h1>Muhammadaziz!</h1>
+
+  <button class="cake" id="cake" aria-label="Shamlarni o'chirish">
+    <div class="plate"></div><div class="tier t1"></div><div class="tier t2"></div>
+    <div class="candle" style="left:76px"><div class="flame"></div></div>
+    <div class="candle" style="left:115px"><div class="flame"></div></div>
+    <div class="candle" style="left:154px"><div class="flame"></div></div>
+  </button>
+  <div class="hint" id="hint">Tilak tilang va shamlarni o'chirish uchun tortni bosing 🕯️</div>
+
+  <div class="card">
+    <div id="text"></div>
+    <div class="wishes">
+      <span>💪 Mustahkam sog'liq</span><span>😊 Cheksiz baxt</span><span>🚀 Katta yutuqlar</span>
+      <span>💰 Mo'l baraka</span><span>🤝 Sodiq do'stlar</span><span>✨ Ushalgan orzular</span>
+    </div>
+  </div>
+
+  <button class="again" id="again">🎆 Yana salyut!</button>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $("fx"), c = cv.getContext("2d");
+const colors = ["#ffd23f","#ff4fa3","#8f7bff","#3ee6ff","#7dff8a","#ff8a3d","#ffffff"];
+const pick = () => colors[Math.random()*colors.length|0];
+let W, H, parts = [], audio;
+
+function resize(){
+  const d = Math.min(devicePixelRatio||1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W*d; cv.height = H*d;
+  c.setTransform(d,0,0,d,0,0);
+}
+addEventListener("resize", resize); resize();
+
+function firework(x, y){
+  const color = pick();
+  for(let i=0;i<70;i++){
+    const a = Math.random()*Math.PI*2, s = Math.random()*6+1;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,color:i%5?color:"#fff",g:.07,conf:false});
+  }
+}
+function confetti(n){
+  for(let i=0;i<n;i++)
+    parts.push({x:Math.random()*W,y:-Math.random()*H*.6,vx:Math.random()*2-1,vy:Math.random()*2+2,
+      life:2.8,color:pick(),g:.015,conf:true,r:Math.random()*6});
+}
+function show(count){
+  for(let i=0;i<count;i++)
+    setTimeout(()=>firework(W*(.12+Math.random()*.76), H*(.1+Math.random()*.4)), i*330);
+}
+(function loop(){
+  c.clearRect(0,0,W,H);
+  parts = parts.filter(p => p.life>0 && p.y<H+20);
+  for(const p of parts){
+    p.x+=p.vx; p.y+=p.vy; p.vy+=p.g;
+    c.globalAlpha = Math.max(0, Math.min(1,p.life));
+    c.fillStyle = p.color;
+    if(p.conf){
+      p.r+=.12; p.life-=.007;
+      c.save(); c.translate(p.x,p.y); c.rotate(p.r); c.fillRect(-5,-3,10,6*Math.abs(Math.cos(p.r))+1); c.restore();
+    } else {
+      p.vx*=.965; p.vy*=.965; p.life-=.013;
+      c.beginPath(); c.arc(p.x,p.y,2.6,0,7); c.fill();
+    }
+  }
+  c.globalAlpha = 1;
+  requestAnimationFrame(loop);
+})();
+
+// Tug'ilgan kun kuyi (brauzerning o'zida yaratiladi)
+function melody(){
+  try{
+    audio = audio || new (window.AudioContext||window.webkitAudioContext)();
+    audio.resume();
+    const N = {G4:392,A4:440,B4:494,C5:523,D5:587,E5:659,F5:698,G5:784};
+    const song = "G4:.75 G4:.25 A4:1 G4:1 C5:1 B4:2 G4:.75 G4:.25 A4:1 G4:1 D5:1 C5:2 G4:.75 G4:.25 G5:1 E5:1 C5:1 B4:1 A4:2 F5:.75 F5:.25 E5:1 C5:1 D5:1 C5:2";
+    let t = audio.currentTime+.4;
+    for(const s of song.split(" ")){
+      const [n,len] = s.split(":"), dur = len*.46;
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = "triangle"; o.frequency.value = N[n];
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.18,t+.03);
+      g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.connect(g).connect(audio.destination);
+      o.start(t); o.stop(t+dur);
+      t += dur;
+    }
+  }catch(e){}
+}
+
+function balloons(){
+  for(let i=0;i<11;i++){
+    const b = document.createElement("div"), col = colors[i%6];
+    b.className = "balloon";
+    b.style.left = Math.random()*92+"vw";
+    b.style.background = `radial-gradient(circle at 32% 30%,#fff9,${col} 45%)`;
+    b.style.animationDuration = 9+Math.random()*9+"s";
+    b.style.animationDelay = Math.random()*8+"s";
+    document.body.appendChild(b);
+  }
+}
+
+const message = "Aziz Muhammadaziz! Bugun sizning kuningiz. Yangi yoshingiz quvonchli kunlarga, yorqin g'alabalarga va chin do'stlarga boy bo'lsin. Yuzingizdan tabassum, qalbingizdan xotirjamlik, xonadoningizdan baraka arimasin. Doim omad sizga yor bo'lsin! 🥳";
+function type(i=0){
+  const chars = [...message];
+  $("text").textContent = chars.slice(0,i).join("");
+  if(i<chars.length) setTimeout(()=>type(i+1), 30);
+}
+
+$("open").addEventListener("click", ()=>{
+  $("intro").classList.add("hide");
+  $("main").classList.add("show");
+  melody(); show(9); confetti(220); balloons();
+  setTimeout(type, 1200);
+  setInterval(()=>{ if(!document.hidden) firework(W*Math.random(), H*Math.random()*.4); }, 2200);
+}, {once:true});
+
+$("cake").addEventListener("click", ()=>{
+  const out = $("cake").classList.toggle("out");
+  $("hint").textContent = out ? "Tilaklaringiz albatta ushalsin! 💫" : "Tilak tilang va shamlarni o'chirish uchun tortni bosing 🕯️";
+  if(out){ show(7); confetti(180); }
+});
+$("again").addEventListener("click", ()=>{ show(8); confetti(150); melody(); });
+</script>
+</body>
+</html>
